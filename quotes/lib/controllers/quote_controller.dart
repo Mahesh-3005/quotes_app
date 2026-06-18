@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:quotes/models/quote.dart';
 import 'package:quotes/services/api_services.dart';
@@ -10,7 +11,7 @@ class QuoteController extends GetxController {
   var isLoading = false.obs;
 
   @override
-  void onInit() async{
+  void onInit() async {
     await loadQuotes();
     super.onInit();
   }
@@ -21,7 +22,13 @@ class QuoteController extends GetxController {
       quotes.value = await ApiService.fetchQuotes();
       getRandomQuote();
     } catch (e) {
-      Get.snackbar("Error", "Failed to load quotes");
+      Get.snackbar(
+        "Error",
+        "Failed to load quotes",
+        snackPosition: SnackPosition.TOP,
+        backgroundColor: Colors.black87,
+        colorText: Colors.white,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -38,7 +45,13 @@ class QuoteController extends GetxController {
     if (!favorites.contains(currentQuote.value)) {
       favorites.add(currentQuote.value!);
     } else {
-      Get.snackbar("Info", "Already added");
+      Get.snackbar(
+        "Info",
+        "Already added",
+        snackPosition: SnackPosition.TOP,
+        backgroundColor: Colors.black87,
+        colorText: Colors.white,
+      );
     }
   }
 
